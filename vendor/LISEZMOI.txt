@@ -1,0 +1,4 @@
+Placer ici le fichier three.min.js (three.js r128) pour un fonctionnement 100 % hors ligne :
+https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js
+Enregistrer sous : vendor/three.min.js
+Sans ce fichier, la page essaie jsDelivr, cdnjs puis unpkg ; si tout échoue (ou si WebGL est absent), l'affichage 2D de secours s'active automatiquement.
