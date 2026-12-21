@@ -753,7 +753,7 @@ function bbox(){const w=document.body.clientWidth,h=document.body.clientHeight,a
  const BB=st.sec>=17?[-3.4,6.5,-3.2,3.2,4.2]:st.sec>=7?[-6.6,8.9,-4.6,2.7,2.2]:[-7.6,6.3,-4.8,4.8,2.2];for(const X of [BB[0],BB[1]])for(const Y of [0,BB[4]])for(const Z of [BB[2],BB[3]]){const d=sb([X,Y,Z],P),zc=dt(d,f),sx=w/2+dt(d,r)/zc*k,sy=h/2-dt(d,u)/zc*k;x0=Math.min(x0,sx);x1=Math.max(x1,sx);y0=Math.min(y0,sy);y1=Math.max(y1,sy)}
  return{x0,x1,y0,y1}}
 function fit(){const w=document.body.clientWidth,h=document.body.clientHeight,pn=$('#pn'),o=!pn.classList.contains('hid');let xo=0,dy=0,z=1;
- if((st.sec>=7&&st.sec<=12&&(mob.matches||st.proj))||(st.sec==5||st.sec==6)||(st.sec>=17&&(mob.matches||st.proj))){const vis=e=>e&&e.offsetParent!==null&&!e.hidden,hb=document.querySelector('header').getBoundingClientRect().bottom;let top=hb+6,bot=h,left=0,right=w;
+ if((st.sec>=7&&st.sec<=12&&(mob.matches||st.proj||document.body.classList.contains('ovon')))||(st.sec==5||st.sec==6)||(st.sec>=17&&(mob.matches||st.proj))){const vis=e=>e&&e.offsetParent!==null&&!e.hidden,hb=document.querySelector('header').getBoundingClientRect().bottom;let top=hb+6,bot=h,left=0,right=w;
   const ov=$('#ov');if(vis(ov)&&[].some.call(ov.children,c=>!c.hidden)){const r=ov.getBoundingClientRect();if(mob.matches)top=Math.max(top,r.bottom+6);else left=r.right+8}
   if(vis(gfw))top=Math.max(top,gfw.getBoundingClientRect().bottom+6);if(vis(gfw5))top=Math.max(top,gfw5.getBoundingClientRect().bottom+6);
   if(o&&vis(pn)){const pr=pn.getBoundingClientRect();if(pr.top>h*.45)bot=Math.min(bot,pr.top-6);else right=Math.min(right,pr.left-8)}const cc=$('#cc');if(vis(cc))bot=Math.min(bot,cc.getBoundingClientRect().top-6);
@@ -766,7 +766,7 @@ function parts(){$('#pt').textContent=[' · Partie 01 — La bobine',' · Partie
 function setPart(n){if(st.part==n)return;if(st.proj)P2A.proj();st.part=n;document.body.classList.toggle('p2',n==2);document.body.classList.toggle('p3',n==3);document.body.classList.toggle('p4',n==4);document.body.classList.toggle('p5',n==5);if(n>1){st.mode='lab';modes()}parts();go(n==1?0:n==2?5:n==3?7:n==4?13:17)}
 $('#parts').addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(b)setPart(+b.dataset.pt)});
 /* rendu */
-const mob=matchMedia('(max-width:700px)');if(!mob.matches)S3.gr=true;
+const mob=matchMedia('(max-width:700px)');if(!mob.matches&&innerWidth>=1200)S3.gr=true;
 function rs(){const w=document.body.clientWidth,h=document.body.clientHeight,o=!$('#pn').classList.contains('hid');R.setSize(w,h,false);drs();hh();gc.height=mob.matches?220:300;cam.aspect=w/h;fit()}
 addEventListener('resize',rs);
 const clk=new T.Clock(),pv=new T.Vector3();
